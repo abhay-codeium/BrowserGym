@@ -176,8 +176,9 @@ If you believe the task is impossible to complete, provide the answer "N/A".
             last_action = {"action_type": ActionTypes.STOP, "answer": "N/A"}
         else:
             last_action = {"action_type": ActionTypes.NONE, "answer": ""}
-            # llm_fuzzy_match() bugfix
-            last_action["answer"] = "whatever"
+            # llm_fuzzy_match() bugfix - but skip for url_match tasks where evaluator focuses on current page URL
+            if "url_match" not in self.config.get("eval", {}).get("eval_types", []):
+                last_action["answer"] = "whatever"
 
         # hack: fake trajectory for evaluation (only last_action["answer"] is used in the webarena evaluation codebase)
         trajectory = [{}, last_action]  # StateInfo, Action
