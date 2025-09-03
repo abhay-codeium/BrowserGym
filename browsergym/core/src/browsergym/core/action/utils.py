@@ -315,3 +315,15 @@ def map_coordinates(page, x, y):
     mapped_y = y / scale_factor
 
     return mapped_x, mapped_y
+
+
+def validate_coordinates_in_viewport(page, x, y):
+    """Validate that coordinates are within the current viewport."""
+    viewport = page.viewport_size
+    if viewport is None:
+        raise ValueError("Unable to determine viewport size")
+
+    if x < 0 or y < 0 or x >= viewport["width"] or y >= viewport["height"]:
+        raise ValueError(
+            f"Click coordinates ({x}, {y}) are outside viewport bounds (0, 0, {viewport['width']}, {viewport['height']})"
+        )

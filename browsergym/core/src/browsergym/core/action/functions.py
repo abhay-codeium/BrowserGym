@@ -331,6 +331,7 @@ def mouse_up(x: float, y: float, button: Literal["left", "middle", "right"] = "l
         mouse_up(47, 252, 'right')
     """
     x, y = map_coordinates(page, x, y)  # map coordinates to page coordinates
+    validate_coordinates_in_viewport(page, x, y)  # validate coordinates are within viewport
     if demo_mode != "off":
         smooth_move_visual_cursor_to(page, x, y)
         highlight_by_box(page, {"x": x, "y": y, "width": 1, "height": 1})
@@ -349,6 +350,7 @@ def mouse_down(x: float, y: float, button: Literal["left", "middle", "right"] = 
         mouse_down(458, 254.5, 'middle')
     """
     x, y = map_coordinates(page, x, y)  # map coordinates to page coordinates
+    validate_coordinates_in_viewport(page, x, y)  # validate coordinates are within viewport
     if demo_mode != "off":
         smooth_move_visual_cursor_to(page, x, y)
         highlight_by_box(page, {"x": x, "y": y, "width": 1, "height": 1})
@@ -367,6 +369,7 @@ def mouse_click(x: float, y: float, button: Literal["left", "middle", "right"] =
         mouse_click(56, 712.56, 'right')
     """
     x, y = map_coordinates(page, x, y)  # map coordinates to page coordinates
+    validate_coordinates_in_viewport(page, x, y)  # validate coordinates are within viewport
     if demo_mode != "off":
         smooth_move_visual_cursor_to(page, x, y)
         highlight_by_box(page, {"x": x, "y": y, "width": 1, "height": 1})
@@ -384,6 +387,7 @@ def mouse_dblclick(x: float, y: float, button: Literal["left", "middle", "right"
         mouse_dblclick(87.5, 354, 'right')
     """
     x, y = map_coordinates(page, x, y)  # map coordinates to page coordinates
+    validate_coordinates_in_viewport(page, x, y)  # validate coordinates are within viewport
     if demo_mode != "off":
         smooth_move_visual_cursor_to(page, x, y)
         highlight_by_box(page, {"x": x, "y": y, "width": 1, "height": 1})
@@ -401,6 +405,12 @@ def mouse_drag_and_drop(from_x: float, from_y: float, to_x: float, to_y: float):
     """
     from_x, from_y = map_coordinates(page, from_x, from_y)  # map coordinates to page coordinates
     to_x, to_y = map_coordinates(page, to_x, to_y)  # map coordinates to page coordinates
+    validate_coordinates_in_viewport(
+        page, from_x, from_y
+    )  # validate from coordinates are within viewport
+    validate_coordinates_in_viewport(
+        page, to_x, to_y
+    )  # validate to coordinates are within viewport
 
     if demo_mode != "off":
         x, y = from_x, from_y
